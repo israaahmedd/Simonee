@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Israa Ahmed — Fullstack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ebebeb;
+    --bg2: #18001c;
+    --bg3: #4b4b4b;
+    --accent: #8f3ce2;
+    --accent2: #7e1ddf;
+    --text: #0a0065;
+    --text2: #c008b4;
+    --border: rgba(192,132,252,0.18);
+    --mono: 'Space Mono', monospace;
+    --sans: 'Sora', sans-serif;
+  }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; overflow-x: hidden; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(9,9,15,0.88); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem;
+  }
+  .nav-logo { font-family: var(--mono); font-size: 0.9rem; color: var(--accent); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+  section { padding: 5rem 2.5rem; max-width: 1000px; margin: 0 auto; }
+  .section-label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  h2 { font-size: 2.1rem; font-weight: 700; margin-bottom: 2.5rem; line-height: 1.2; }
+  h2 span { color: var(--accent2); }
+
+  /* HERO */
+  #hero {
+    min-height: 92vh; display: flex; flex-direction: column; justify-content: center;
+    position: relative; max-width: 100%; padding: 4rem 2.5rem 3rem;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(192,132,252,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(192,132,252,0.05) 1px, transparent 1px);
+    background-size: 52px 52px; pointer-events: none;
+  }
+  .hero-content { position: relative; max-width: 1000px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 0.82rem; color: var(--accent2); letter-spacing: 0.12em; margin-bottom: 1.2rem; }
+  .hero-eyebrow span { color: var(--accent); }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 700; line-height: 1.08; margin-bottom: 1.4rem; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 1.1rem; color: var(--text2); max-width: 540px; margin-bottom: 0.75rem; font-weight: 300; }
+  .hero-location { font-family: var(--mono); font-size: 0.78rem; color: var(--text2); margin-bottom: 2.2rem; }
+  .hero-location span { color: var(--accent2); }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 0.72rem 1.6rem; border-radius: 6px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; cursor: pointer; transition: all 0.2s; border: 1.5px solid transparent; }
+  .btn-primary { background: var(--accent); color: #09090f; border-color: var(--accent); }
+  .btn-primary:hover { background: transparent; color: var(--accent); text-decoration: none; }
+  .btn-outline { background: transparent; color: var(--accent2); border-color: var(--accent2); }
+  .btn-outline:hover { background: var(--accent2); color: var(--bg); text-decoration: none; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { color: var(--text2); margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+  .stat-num { font-family: var(--mono); font-size: 1.8rem; color: var(--accent); font-weight: 700; }
+  .stat-label { font-size: 0.8rem; color: var(--text2); margin-top: 0.2rem; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.4rem; }
+  .skill-group { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
+  .skill-group h3 { font-family: var(--mono); font-size: 0.74rem; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag { font-size: 0.74rem; font-family: var(--mono); padding: 0.28rem 0.65rem; border-radius: 4px; background: rgba(192,132,252,0.1); color: var(--accent); border: 1px solid rgba(192,132,252,0.22); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.4rem; }
+  .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; transition: border-color 0.25s, transform 0.2s; }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(192,132,252,0.13); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .project-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .project-card p { font-size: 0.86rem; color: var(--text2); margin-bottom: 1.1rem; line-height: 1.6; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .stack-tag { font-size: 0.7rem; font-family: var(--mono); padding: 0.18rem 0.5rem; border-radius: 3px; background: rgba(103,232,249,0.08); color: var(--accent2); border: 1px solid rgba(103,232,249,0.18); }
+  .project-badge { font-family: var(--mono); font-size: 0.68rem; padding: 0.2rem 0.55rem; border-radius: 4px; background: rgba(192,132,252,0.15); color: var(--accent); border: 1px solid rgba(192,132,252,0.3); }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot { position: absolute; left: -2.4rem; top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 3px rgba(192,132,252,0.28); }
+  .timeline-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .timeline-company { font-weight: 600; font-size: 1.02rem; }
+  .timeline-period { font-family: var(--mono); font-size: 0.76rem; color: var(--accent2); }
+  .timeline-role { font-size: 0.86rem; color: var(--accent); margin-bottom: 0.5rem; font-family: var(--mono); }
+  .timeline-desc { font-size: 0.88rem; color: var(--text2); }
+  .timeline-desc ul { padding-left: 1.2rem; }
+  .timeline-desc li { margin-bottom: 0.3rem; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+  .edu-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+  .edu-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .edu-card .edu-inst { font-size: 0.84rem; color: var(--accent2); margin-bottom: 0.2rem; }
+  .edu-card .edu-period { font-family: var(--mono); font-size: 0.74rem; color: var(--text2); margin-bottom: 0.6rem; }
+  .edu-card p { font-size: 0.84rem; color: var(--text2); }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 3rem 2rem; max-width: 580px; margin: 0 auto; }
+  .contact-card p { color: var(--text2); margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; margin-top: 1.8rem; }
+  .contact-item { display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.78rem; color: var(--text2); border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.9rem; transition: all 0.2s; }
+  .contact-item:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.75rem; color: var(--text2); }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 0.9rem; }
+    section { padding: 3rem 1.25rem; }
+    h2 { font-size: 1.65rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    #hero { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo"> Israa.Ahmed</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span>Hello, World!</span> — Fullstack Developer</p>
+    <h1>Israa Ahmed<br><em>Angular · Laravel</em></h1>
+    <p class="hero-sub">Computer Science graduate building robust web applications — from pixel-perfect frontends to scalable backend APIs.</p>
+    <p class="hero-location">📍 <span>Sharjah, UAE</span></p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">// 01 — about me</p>
+  <h2>Who I <span>Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hi! I'm <strong>Israa Ahmed</strong>, a fullstack developer specializing in <strong>Angular</strong> and <strong>Laravel</strong>. I graduated with a B.Sc. in Computer Science (Medical Informatics) from Zagazig University with a GPA of 3.44.</p>
+      <p>I'm passionate about back-end development — building clean APIs, designing relational databases, and integrating third-party services. I also bring solid front-end skills to deliver complete, polished web experiences.</p>
+      <p>I've worked on transportation management systems, e-commerce platforms, SaaS products, and points-and-rewards apps — always focused on delivering <strong>efficient, maintainable solutions</strong>.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">3.44</div><div class="stat-label">University GPA</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Diplomas earned</div></div>
+      <div class="stat-card"><div class="stat-num">6+</div><div class="stat-label">Projects built</div></div>
+      <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Languages spoken</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">// 02 — skills</p>
+  <h2>Tech <span>Stack</span></h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Frontend</h3>
+      <div class="skill-tags">
+        <span class="tag">Angular</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3 / SASS</span>
+        <span class="tag">Bootstrap</span>
+        <span class="tag">jQuery / AJAX</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Backend</h3>
+      <div class="skill-tags">
+        <span class="tag">Laravel 11/12</span>
+        <span class="tag">PHP</span>
+        <span class="tag">PHP Native</span>
+        <span class="tag">Laravel Breeze</span>
+        <span class="tag">Sanctum</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">OOP</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Database & Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">Figma</span>
+        <span class="tag">WordPress</span>
+        <span class="tag">Regex</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">Team Collaboration</span>
+        <span class="tag">Fast Learning</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Adaptability</span>
+        <span class="tag">Communication</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">// 03 — projects</p>
+  <h2>Featured <span>Work</span></h2>
+  <div class="projects-grid">
+  <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🎁</div>
+        <span class="project-badge">Freelance</span>
+      </div>
+      <a href="https://lak24.de/"><h3>Lak 24 — Points & Rewards</h3></a>
+      <p>Backend API for a mobile rewards app — user auth, points redemption, QR code generation, gift management, and real-time push notifications.</p>
+      <div class="project-stack">
+        <span class="stack-tag">PHP Native</span>
+        <span class="stack-tag">REST API</span>
+        <span class="stack-tag">QR Code</span>
+        <span class="stack-tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🚌</div>
+        <span class="project-badge">Professional</span>
+      </div>
+      <a href="https://ctc-ksa.co/"><h3>Safwa — Transport Management</h3></a>
+      <p>Transportation Management System with OTP auth, real-time notifications, payment methods, multi-language support, and third-party API integrations.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Laravel 10</span>
+        <span class="stack-tag">AJAX</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">mcamara</span>
+      </div>
+    </div>
+
+  
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🛒</div>
+        <span class="project-badge">Freelance</span>
+      </div>
+      <h3>6Valley — SaaS E-commerce</h3>
+      <p>Laravel 12 SaaS platform — admin dashboard enhancements, checkout improvements, API optimization, migrations, and module stability fixes.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Laravel 12</span>
+        <span class="stack-tag">SaaS</span>
+        <span class="stack-tag">Admin Panel</span>
+        <span class="stack-tag">REST API</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🎓</div>
+        <span class="project-badge">Graduation</span>
+      </div>
+      <h3>CMS — Graduation Project</h3>
+      <p>Content Management System with full authentication flow and dashboard CRUD operations, built as part of the DEPI scholarship program.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">Auth</span>
+        <span class="stack-tag">Dashboard</span>
+        <span class="stack-tag">CRUD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">📚</div>
+        <span class="project-badge">Academic</span>
+      </div>
+      <a href="https://github.com/israaahmedd/Students_Management-_System/tree/master"><h3>Student Management System</h3></a>
+      <p>Full CRUD with archive & restore, image uploads, notifications, auditing, and relational data management built with Laravel.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Laravel</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">Auditing</span>
+        <span class="stack-tag">Notifications</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🛍️</div>
+        <span class="project-badge">Training</span>
+      </div>
+      <a href="https://israaahmedd.github.io/Ecommerce/home"><h3>Angular E-commerce</h3></a>
+      <p>Full-featured e-commerce frontend built with Angular, featuring product listing, cart management, and a clean responsive UI.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Angular</span>
+        <span class="stack-tag">TypeScript</span>
+        <span class="stack-tag">REST API</span>
+        <span class="stack-tag">Bootstrap</span>
+      </div>
+    </div>
+
+       <div class="project-card">
+      <div class="project-card-top">
+        <div class="project-icon">🎮</div>
+        <span class="project-badge">Training</span>
+      </div>
+      <a href="https://israaahmedd.github.io/Game-OOP/"><h3>Game App</h3></a>
+      <p>A dynamic game discovery platform that fetches and displays games by category — RPG, shooter, pixel, and more — with individual detail pages. Built with clean OOP JavaScript.</p>
+      <div class="project-stack">
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">OOP</span>
+        <span class="stack-tag">API</span>
+        <span class="stack-tag">HTML5 </span>
+        <span class="stack-tag">CSS3 </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">// 04 — experience</p>
+  <h2>Work <span>History</span></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-company">Freelance — Backend Developer</span>
+        <span class="timeline-period">Jul 2025 – Present</span>
+      </div>
+      <div class="timeline-role">PHP / Laravel Developer</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Built PHP Native backend for Lak 24 mobile rewards app — APIs for auth, points, QR codes, and notifications.</li>
+          <li>Contributed to 6Valley Laravel 12 SaaS: admin dashboard, checkout flow, API integrations, and DB migrations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-meta">
+        <span class="timeline-company">SHARQ TECH for Information Technology</span>
+        <span class="timeline-period">Jul 2024 – Nov 2024</span>
+      </div>
+      <div class="timeline-role">Backend Developer Trainee (Laravel)</div>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developed the Safwa Transportation Management System with Laravel 10.</li>
+          <li>Implemented OTP authentication, real-time notifications, payment integration, and multi-language support.</li>
+          <li>Customized OpenCart front-end, handled API communication, AJAX, event auditing, and Excel export.</li>
+          <li>Integrated TikTok and Snapchat business tools for analytics and tracking.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- EDUCATION -->
+  <p class="section-label" style="margin-top:3rem;">// education & diplomas</p>
+  <h2 style="margin-bottom:1.5rem;">Learning <span>Path</span></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <h3>B.Sc. Computer Science</h3>
+      <div class="edu-inst">Medical Informatics — Zagazig University</div>
+      <div class="edu-period">2020 – 2024 · GPA: 3.44</div>
+    </div>
+    <div class="edu-card">
+      <h3>Backend Diploma</h3>
+      <div class="edu-inst">DEPI — Egyptian Ministry of CIT Scholarship</div>
+      <div class="edu-period">Jun 2024 – Oct 2024</div>
+      <p>PHP, Laravel 11, WordPress, Soft Skills, Freelancing, English</p>
+    </div>
+    <div class="edu-card">
+      <h3>Frontend Diploma</h3>
+      <div class="edu-inst">Route Academy</div>
+      <div class="edu-period">Nov 2023 – May 2024</div>
+      <p>HTML5, CSS3, SASS, JS, Angular, jQuery, Bootstrap, Git</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">// 05 — contact</p>
+  <h2>Get In <span>Touch</span></h2>
+  <div class="contact-card">
+    <p>I'm open to new opportunities — full-time roles, freelance projects, or interesting collaborations. Based in Sharjah, UAE. Let's build something great together!</p>
+    <a href="mailto:issraaahmed321@gmail.com" class="btn btn-primary">issraaahmed321@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://github.com" class="contact-item">⌘ GitHub</a>
+      <a href="https://linkedin.com" class="contact-item">in LinkedIn</a>
+      <a href="tel:+971504449654" class="contact-item">📞 +971 50 444 9654</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Israa Ahmed · Fullstack Developer · Sharjah, UAE &copy; 2026</p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
